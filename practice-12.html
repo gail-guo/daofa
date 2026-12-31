@@ -1,0 +1,206 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';base-uri 'none';form-action 'none'">
+<title>道吾拾 · 第 12 关 · 中国式现代化 · 临时自测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef4ed;color:#193c34;font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+main{max-width:680px;margin:0 auto;padding:24px 16px 64px}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{font-weight:700;color:#145841}header span,small,footer{font-size:14px;font-weight:400;color:#476558}
+h1{font-size:clamp(25px,6vw,32px);margin:16px 0 4px}h2{font-size:21px;margin:10px 0}p{margin:8px 0}
+aside{font-size:14px;border-radius:10px;background:#fff5db;color:#714918;padding:9px 13px;margin-bottom:16px}
+section{padding:clamp(16px,4vw,26px);background:white;border-radius:19px;border:1px solid #d9e5d9;box-shadow:0 6px 18px #1d473506}
+progress{display:block;width:100%;height:9px;border:0;border-radius:12px;overflow:hidden;accent-color:#207756;margin:12px 0 20px}progress::-webkit-progress-bar{background:#e7eee9}progress::-webkit-progress-value{background:#207756}
+#stem{font-size:20px;line-height:1.85;overflow-wrap:anywhere}mark{background:#e1f2e7;color:#155547;border-bottom:2px solid #318468;padding:1px 6px;border-radius:5px}b{color:#126447}
+label{font-size:14px;color:#436454}textarea,button{font:inherit;color:inherit;border:1px solid #bccfc4;border-radius:12px;background:#fff;min-width:0}
+textarea{display:block;padding:12px;width:100%;margin:6px 0;resize:vertical;font-size:17px}textarea:focus,button:focus-visible{outline:3px solid #93cdb8}
+button{cursor:pointer;padding:10px;min-height:46px;touch-action:manipulation}nav{margin-top:15px}nav button{flex:1}button.go{background:#155b43;border-color:#155b43;color:white;flex:2;font-weight:600}button:disabled{opacity:.45}
+#tip{min-height:1.6em;font-size:14px;color:#52685e}summary{padding:12px 0;cursor:pointer;color:#24664d}#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}#grid button{padding:0;min-height:39px;font-size:14px}#grid .filled{background:#def0e5}#grid [aria-current=true]{border:2px solid #165942;font-weight:700}
+footer{margin-top:16px}#clear{font-size:14px;margin-top:14px;background:transparent;padding:6px 12px;min-height:38px}
+#list article{border-top:1px solid #dee9e2;padding:15px 0;overflow-wrap:anywhere}#list strong{font-size:15px;color:#875121}#total{font-size:36px;color:#195e44}
+[hidden]{display:none!important}
+</style></head><body><main>
+<header>道吾拾 <span>道法大闯关　/　第 12 关</span></header>
+<h1>中国式现代化</h1>
+<aside>临时自测 · 无需登录。只保存在本浏览器，不计入网站通关和成绩。请勿填写姓名、学号或密码。</aside>
+<noscript>请在支持 JavaScript 的浏览器中打开练习。</noscript>
+<section id="exercise">
+<div class="row"><b id="number"></b><small id="progress"></small></div>
+<progress id="bar" max="21" value="0"></progress>
+<h2 id="stem"><span id="left"></span><mark id="slot">____</mark><span id="right"></span></h2>
+<label for="entry">你的作答</label><textarea rows="2" id="entry" maxlength="300" placeholder="填入词语，或用键盘麦克风说完整句子" autocomplete="off"></textarea>
+<div id="tip" role="status"></div>
+<nav><button id="prev">上一题</button><button class="go" id="next">下一题</button></nav>
+<details id="panel"><summary>查看题号，返回修改</summary><div id="grid"></div></details>
+</section>
+<section id="summary" hidden><small>临时自测结果 · 中国式现代化</small><h2>已完成 21 题</h2><div id="total"></div><p id="stats"></p><aside>可以截图发给老师核对。这是本机练习结果，不能代替正式交卷回执。</aside><div id="list"></div></section>
+<footer><div id="saved"></div><button id="clear">清除本次自测并重来</button></footer></main>
+<script>
+'use strict';
+const pairs=[["【原因】中国式现代化是强国建设、民族复兴的____。", "唯一正确道路"], ["【原因】从我国人口数量这一国情看，中国式现代化是____的现代化。", "人口规模巨大"], ["【原因】从发展成果的分配看，中国式现代化是全体人民____的现代化。", "共同富裕"], ["【原因】从文明建设看，中国式现代化是____相协调的现代化。", "物质文明和精神文明"], ["【原因】从生态文明建设看，中国式现代化是____的现代化。", "人与自然和谐共生"], ["【原因】从国际关系看，中国式现代化是____的现代化。", "走和平发展道路"], ["【做法】中国式现代化的本质要求中，关于领导力量的要求是坚持____。", "中国共产党领导"], ["【做法】中国式现代化的本质要求中，关于道路方向的要求是坚持____。", "中国特色社会主义"], ["【做法】推进中国式现代化，在经济建设方面要实现____。", "高质量发展"], ["【做法】推进中国式现代化，在民主政治建设方面要发展____。", "全过程人民民主"], ["【做法】推进中国式现代化，在文化建设方面要丰富____。", "人民精神世界"], ["【做法】推进中国式现代化，在共享发展成果方面要实现____。", "全体人民共同富裕"], ["【做法】推进中国式现代化，在生态文明建设方面要促进____。", "人与自然和谐共生"], ["【做法】推进中国式现代化，在全球治理方面要推动构建____。", "人类命运共同体"], ["【结果】中国式现代化为实现中华民族伟大复兴提供了____。", "根本路径"], ["【结果】中国式现代化有利于实现人的____和全体人民共同富裕。", "全面发展"], ["【结果】中国式现代化有利于实现人的全面发展和全体人民____。", "共同富裕"], ["【结果】中国式现代化有利于拓展____的现代化路径，创造人类文明新形态。", "发展中国家"], ["【结果】中国式现代化有利于拓展发展中国家的现代化路径，创造____新形态。", "人类文明"], ["【结果】中国式现代化为人类探索现代化道路提供____和中国方案。", "中国智慧"], ["【结果】中国式现代化为人类探索现代化道路提供中国智慧和____。", "中国方案"]];
+const JJ9_DATA=[['中国式现代化',pairs]];
+function norm(s) {
+  return String(s || '')
+    .replace(/[\uff01-\uff5e]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xfee0); })
+    .replace(/[\s\u3000]+/g, '')
+    .replace(/[，。、；：！？""''（）《》〈〉【】…—\-,.;:!?"'()<>\[\]]/g, '')
+    .toLowerCase();
+}
+/* 编辑距离相似度（0~1） */
+function sim(a, b) {
+  var s = norm(a), t = norm(b);
+  if (!s && !t) return 1;
+  if (!s || !t) return 0;
+  if (s === t) return 1;
+  var n = s.length, m = t.length, i, j;
+  if (Math.abs(n - m) / Math.max(n, m) > 0.75) return 0;
+  var prev = [], cur = [];
+  for (j = 0; j <= m; j++) prev[j] = j;
+  for (i = 1; i <= n; i++) {
+    cur = [i];
+    for (j = 1; j <= m; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (s[i - 1] === t[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return 1 - prev[m] / Math.max(n, m);
+}
+/* 否定检测：道法学科里"不是/不能/没有"会翻转语义，必须提示 */
+function trailCleanWord(v){
+ return norm(String(v||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[“”‘’「」『』]/g,'').replace(/(\d)[.．](?=\d)/g,'$1点'));
+}
+function trailWordAliases(word,q){
+ const allowed=[word];
+ if(q.includes('新发展格局')&&['发展主动权','发展的主动权'].includes(word))allowed.push('发展主动权','发展的主动权');
+ if(word==='科技'&&q.includes('第一生产力'))allowed.push('科学技术');
+ if(word==='美好生活需要'&&q.includes('主要矛盾'))allowed.push('美好生活的需要');
+ if(word==='九二共识')allowed.push('92共识');
+ if(word==='六个必须坚持')allowed.push('6个必须坚持');
+ if(word==='两个结合')allowed.push('2个结合');
+ return allowed;
+}
+let trailOtherTerms=null;
+function trailConceptChange(a,b){
+ if(!trailOtherTerms){
+   trailOtherTerms=new Set(['分享','以法治国','民权','民生','民法','法制','人治','权力','权利','义务','人民','公民','群众','政治','文化','文明','科技','科学','同步富裕','同时富裕','平均富裕','绝对公平','私有制','公有制','市场经济','国有经济','集体经济','基本制度','根本制度','根本任务','中心任务','首要任务','最终目标','根本目标','根本动力','第二动力','第二步','直接民主','间接民主','民主集中制','经济增长','发展中国家','发达国家','改革','开放','创新','创造','创业','创业精神','法律','教育','社会','国家','政府','公平','公正','正义','安全','自由','平等','民主','和谐','富强','人民代表大会','全国人民代表大会']);
+   if(typeof JJ9_DATA!=='undefined')for(const pair of JJ9_DATA)for(const row of pair[1])trailOtherTerms.add(trailCleanWord(row[1]));
+ }
+ if(/\d/.test(b)||trailOtherTerms.has(b))return true;
+ // 保留决定题意的限定词。既防止漏掉限定语，也防止换成相反概念。
+ const pairs=[['共同','同步','同时','平均','同等'],['权利','权力','义务'],['法治','法制','人治'],['人民','公民','居民','国民'],['根本','基本','首要','主要','唯一','重要','中心','核心','关键'],['全面','基本','片面'],['实现','建成'],['公有制','私有制'],['国内','国际','国外'],['经济','政治','文化','社会','生态'],['社会主义','资本主义'],['创新','创业','创造'],['物质','精神'],['直接','间接'],['第一','第二','第三','第四','第五'],['增强','削弱','减弱'],['坚持','反对','放弃'],['提高','降低'],['发展','发达'],['优先','落后']];
+ for(const group of pairs)for(const term of group)if(a.includes(term)&&group.some(other=>other!==term&&b===a.replace(term,other)))return true;
+ const markers=['全过程','全体','基本','全面','共同','第一','第二','第三','社会主义','人民','中国共产党','最','根本','唯一'];
+ for(const w of markers)if(a.includes(w)&&b===a.replace(w,''))return true;
+ if(/第[一二三四五六七八九十]/.test(b)&&!a.includes(b.match(/第[一二三四五六七八九十]/)[0]))return true;
+ return false;
+}
+function trailEntry(text,q){
+ const cleaned=trailCleanWord(text).replace(/^(?:我的答案是|答案是|我填的是|我填的答案是)(?=.)/,'');
+ const [left,right]=q.replace(/^【(原因|做法|结果)】/,'').split(/[_＿]{2,}/).map(trailCleanWord);
+ const whole=left.length+right.length>0&&cleaned.startsWith(left)&&cleaned.endsWith(right)&&cleaned.length>=left.length+right.length;
+ return {whole,value:whole?cleaned.slice(left.length,cleaned.length-right.length):cleaned};
+}
+function trailWordGrade(text,it){
+ const std=trailCleanWord(it.a),q=String(it.q),forms=trailWordAliases(std,q);
+ const raw=trailCleanWord(text);
+ const {value,whole}=forms.includes(raw)?{value:raw,whole:false}:trailEntry(text,q);
+ const exact=forms.includes(value),n=std.length;
+ const polarity=s=>(s.match(/不是|并非|不能|不应|没有|无须|反对|错误|有误|不|非|没|无|未|否|勿|禁止|放弃|仅仅|只有|绝不/g)||[]).join('|');
+ const neg=!exact&&polarity(std)!==polarity(value);
+ const similarity=value.length<=2*n+8?sim(std,value):0;
+ let score=0,note='',diff='';
+ if(exact){
+   score=100;
+   note=value!==std?'已按本题认可的等价写法计满分。':whole?'整句正确，已按空内答案计满分。':'空内答案正确。';
+ }else if(!value)note='没有填出空内的词语。';
+ else if(neg)note='否定或限制性词语有变化，请核对意思。';
+ else if(trailConceptChange(std,value))note='请区分不同的概念和限定词。';
+ else{
+   const dist=Math.round((1-similarity)*Math.max(n,value.length));
+   let i=0;while(i<Math.min(n,value.length)&&std[i]===value[i])i++;
+   const swap=dist===2&&n>=3&&value.length===n&&std[i]===value[i+1]&&std[i+1]===value[i]&&std.slice(i+2)===value.slice(i+2);
+   if((dist===1||swap)&&value.length>=2){
+     score=n===2?65:n===3?80:n===4?85:n<=7?90:95;
+     if(swap)diff='第 '+(i+1)+'、'+(i+2)+' 个字顺序颠倒';
+     else if(value.length<n)diff='第 '+(i+1)+' 个字漏了“'+std[i]+'”';
+     else if(value.length>n)diff='第 '+(i+1)+' 个位置多了“'+value[i]+'”';
+     else diff='第 '+(i+1)+' 个字应为“'+std[i]+'”，你写的是“'+value[i]+'”';
+     note=diff+'。本题按接近程度给分，请核对原词。';
+   }else if(n===2&&value.length===1&&std.includes(value)){
+     score=50;note='两字词只写对一个字，已给一半分。';
+   }else{
+     score=similarity>=0.5?Math.min(75,Math.round(85*similarity)):0;
+     note=score?'有部分文字相符，请对照参考答案订正。':'请核对空内的完整词语。';
+   }
+ }
+ return {score,raw:Math.round(similarity*100),cover:score,points:[{g:[it.a],ok:exact}],missingTerms:[],textSim:similarity,negWarn:neg,empty:!value,wordNote:note};
+}
+
+const $=id=>document.getElementById(id),field=$('entry'),key='daowushi.optional.chapter12.1',size=pairs.length;
+const initial=()=>({i:0,answers:Array(size).fill(''),finished:false});
+let data=initial(),composing=false,busy=false;
+try{const old=JSON.parse(localStorage.getItem(key));if(old&&Number.isInteger(old.i)&&old.i>=0&&old.i<size&&Array.isArray(old.answers)&&old.answers.length===size&&old.answers.every(a=>typeof a==='string'&&a.length<=300))data=old}catch(e){}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data));$('saved').textContent='已暂存到本浏览器，换设备或清除数据后无法接续。'}
+ catch(e){$('saved').textContent='当前浏览器未能暂存。请保持页面打开，完成后截图。'}
+}
+function filled(t,i){
+ return !!trailEntry(t,pairs[i][0]).value.replace(/^(?:我的答案是|答案是|我填的是|我填的答案是|_+)$/,'')
+}
+function refresh(){
+ const count=data.answers.filter(filled).length;
+ $('progress').textContent='已答 '+count+' / '+size;$('bar').value=count;
+ const entry=trailEntry(field.value,pairs[data.i][0]);
+ $('slot').textContent=entry.value.length>36?'已填写长句':entry.value||'____';
+ $('tip').textContent=entry.whole?'已识别整句，核对填入的词语后继续。':'可以返回修改，全部完成后再看参考答案。';
+ Array.from($('grid').children).forEach((b,i)=>{b.className=filled(data.answers[i],i)?'filled':'';b.setAttribute('aria-current',String(data.i===i));b.setAttribute('aria-label','第 '+(i+1)+' 题，'+(b.className?'已答':'未答'))})
+}
+function keep(){
+ if(data.finished||composing)return;
+ data.answers[data.i]=field.value;save();refresh()
+}
+function draw(){
+ $('summary').hidden=true;$('exercise').hidden=false;
+ const q=pairs[data.i][0],parts=q.slice(4).split('____');
+ $('number').textContent='第 '+(data.i+1)+' 题 · '+q.slice(1,3);
+ $('left').textContent=parts[0];$('right').textContent=parts[1];field.value=data.answers[data.i];
+ $('panel').open=false;$('prev').disabled=data.i===0;
+ $('next').textContent=data.i===size-1?'检查并完成自测':'下一题';refresh()
+}
+function change(action){
+ if(busy||data.finished)return;
+ if(composing){$('tip').textContent='请先选定汉字或结束听写。';return}
+ busy=true;const old=field.value;field.blur();
+ setTimeout(()=>{
+  busy=false;if(composing||old!==field.value){keep();$('tip').textContent='文字刚刚更新，请核对最后一句。';return}
+  keep();let target=action;
+  if(action===size){
+   const missing=data.answers.findIndex((t,i)=>!filled(t,i));
+   if(missing>=0){data.i=missing;draw();save();$('tip').textContent='这道题还没有填好，请补充。';return}
+   if(!confirm('已填完 21 题。结束自测并查看答案？'))return;
+   data.finished=true;save();report();return
+  }
+  if(action<0||action>=size)return;
+  data.i=target;draw();save();$('exercise').scrollIntoView({block:'nearest'})
+ },260)
+}
+function report(){
+ $('exercise').hidden=true;$('summary').hidden=false;
+ const scores=pairs.map(([q,a],i)=>trailWordGrade(data.answers[i],{q,a}));
+ const avg=Math.round(scores.reduce((s,r)=>s+r.score,0)/size),ok=scores.filter(r=>r.score===100).length;
+ $('total').textContent='建议分 '+avg+' / 100';$('stats').textContent='满分题 '+ok+' 道 · 需订正 '+(size-ok)+' 道';
+ $('list').replaceChildren();
+ scores.forEach((r,i)=>{
+ const [q,a]=pairs[i],el=document.createElement('article');
+ function line(tag,t){const x=document.createElement(tag);x.textContent=t;el.append(x)}
+ line('strong','第 '+(i+1)+' 题 · '+r.score+' 分');line('p',q.slice(4));line('div','你的填写　'+data.answers[i]);line('b','参考答案　'+a);if(r.score!==100)line('p',r.wordNote);$('list').append(el)
+ });window.scrollTo(0,0)
+}
+pairs.forEach((_,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>change(i);$('grid').append(b)});
+field.oncompositionstart=()=>{composing=true};field.oncompositionend=()=>{composing=false;keep()};field.oninput=keep;
+$('next').onclick=()=>change(data.i+1);$('prev').onclick=()=>change(data.i-1);
+$('clear').onclick=()=>{if(busy||!confirm('只清除这份临时自测的答案，重新开始？'))return;data=initial();composing=false;draw();save();window.scrollTo(0,0)};
+window.addEventListener('pagehide',keep);
+if(data.finished&&data.answers.every(filled))report();else{data.finished=false;draw();$('saved').textContent=data.answers.some(Boolean)?'已恢复上次自测。':'请在同一个浏览器里完成练习。'}
+</script></body></html>
